@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">אנטי ספאם IL</string>
+    <string name="listener_label">השתקת ספאם של אנטי ספאם IL</string>
+    <string name="channel_silenced">ספאם שהושתק</string>
+    <plurals name="notice_title">
+        <item quantity="one">הודעת ספאם אחת הושתקה היום</item>
+        <item quantity="two">%d הודעות ספאם הושתקו היום</item>
+        <item quantity="other">%d הודעות ספאם הושתקו היום</item>
+    </plurals>
+
+    <string name="tab_home">הגנה</string>
+    <string name="tab_log">הודעות</string>
+    <string name="tab_lists">רשימות</string>
+    <string name="tab_test">בדיקה</string>
+
+    <string name="protection_on">ההגנה פעילה</string>
+    <string name="protection_off">ההגנה כבויה</string>
+    <string name="how_it_works">הספאם נשאר בתיבת ה-SMS, אבל הטלפון לא יצלצל בגללו.</string>
+
+    <string name="setup_title">השלמת הגדרה</string>
+    <string name="perm_sms">הודעות SMS נכנסות</string>
+    <string name="perm_sms_desc">מאפשר לבדוק כל הודעה ברגע שהיא מגיעה.</string>
+    <string name="perm_contacts">אנשי קשר</string>
+    <string name="perm_contacts_desc">הודעות מאנשי הקשר שלך אף פעם לא ייחשבו ספאם.</string>
+    <string name="perm_notif">התראות</string>
+    <string name="perm_notif_desc">התראה שקטה כשנתפס ספאם.</string>
+    <string name="perm_listener">גישה להתראות</string>
+    <string name="perm_listener_desc">נדרש כדי להשתיק התראות ספאם מאפליקציית ההודעות.</string>
+    <string name="grant">אישור</string>
+    <string name="granted">בוצע</string>
+    <string name="restricted_hint">אם אנדרואיד כותב ״הגדרה מוגבלת״: פתח את פרטי האפליקציה, לחץ על ⋮, בחר ״אישור הגדרות מוגבלות״ ונסה שוב.</string>
+    <string name="app_info">פתח פרטי אפליקציה</string>
+
+    <string name="stats_title">פעילות</string>
+    <string name="stats_checked">נבדקו</string>
+    <string name="stats_spam">ספאם</string>
+    <string name="stats_silenced">הושתקו</string>
+
+    <string name="sensitivity">רגישות</string>
+    <string name="sens_relaxed">מקלה</string>
+    <string name="sens_balanced">מאוזנת</string>
+    <string name="sens_strict">מחמירה</string>
+    <string name="sensitivity_desc">רגישות מחמירה תופסת יותר ספאם, אבל לפעמים תסמן גם הודעה אמיתית.</string>
+
+    <string name="options_title">אפשרויות</string>
+    <string name="opt_trust_contacts">לא לסמן אף פעם אנשי קשר</string>
+    <string name="opt_block_intl">לחסום כל מספר מחו״ל</string>
+    <string name="opt_notice">להציג התראה שקטה על ספאם שנתפס</string>
+
+    <string name="model_title">מודל לומד</string>
+    <string name="model_info">למד מ-%1$d דוגמאות ספאם ו-%2$d דוגמאות רגילות. כל תיקון שלך מלמד אותו.</string>
+    <string name="model_reset">איפוס המודל</string>
+    <string name="model_reset_confirm">פעולה זו מוחקת את כל מה שלימדת ומחזירה לדוגמאות המובנות.</string>
+    <string name="cancel">ביטול</string>
+
+    <string name="log_filter_spam">ספאם</string>
+    <string name="log_filter_all">הכל</string>
+    <string name="log_clear">ניקוי</string>
+    <string name="log_empty">אין כאן כלום עדיין. הודעות SMS חדשות יופיעו כאן.</string>
+    <string name="label_not_spam">לא ספאם</string>
+    <string name="label_spam">ספאם</string>
+    <string name="allow_sender">תמיד לאשר</string>
+    <string name="block_sender">חסימת שולח</string>
+    <string name="tag_silenced">הושתק</string>
+    <string name="you_marked_spam">סימנת: ספאם</string>
+    <string name="you_marked_ham">סימנת: לא ספאם</string>
+    <string name="spam_chance">%d%% ספאם</string>
+
+    <string name="lists_blocked_senders">שולחים חסומים</string>
+    <string name="lists_allowed_senders">תמיד מאושרים</string>
+    <string name="lists_blocked_keywords">מילים חסומות</string>
+    <string name="lists_sender_hint">מספר או שם שולח</string>
+    <string name="lists_keyword_hint">מילה או ביטוי</string>
+    <string name="lists_empty">הרשימה ריקה. לחיצה על פריט מסירה אותו.</string>
+    <string name="add">הוספה</string>
+    <string name="remove">הסרה</string>
+
+    <string name="test_title">בדיקת הודעה</string>
+    <string name="test_sender">שולח</string>
+    <string name="test_body">טקסט ההודעה</string>
+    <string name="test_check">בדיקה</string>
+    <string name="verdict_spam">ספאם</string>
+    <string name="verdict_ham">נראה תקין</string>
+    <string name="teach_spam">ללמד: ספאם</string>
+    <string name="teach_ham">ללמד: לא ספאם</string>
+    <string name="taught">נשמר. המודל למד מזה.</string>
+
+    <string name="reason_ad_label">מסומן כ״פרסומת״</string>
+    <string name="reason_removal">כולל הוראות הסרה</string>
+    <string name="reason_short_link">קישור מקוצר</string>
+    <string name="reason_bad_domain">אתר חשוד</string>
+    <string name="reason_has_link">מכיל קישור</string>
+    <string name="reason_link_stranger">קישור ממספר לא מוכר</string>
+    <string name="reason_group_invite">הזמנה לקבוצה (וואטסאפ/טלגרם)</string>
+    <string name="reason_loan">הצעת הלוואה</string>
+    <string name="reason_job">הצעת עבודה חשודה</string>
+    <string name="reason_gambling">הימורים</string>
+    <string name="reason_investment">השקעות או קריפטו</string>
+    <string name="reason_parcel">תשלום חבילה מזויף</string>
+    <string name="reason_prize">״זכית בפרס״</string>
+    <string name="reason_phishing">בקשה לאמת פרטי חשבון</string>
+    <string name="reason_urgency">לחץ לפעול מיד</string>
+    <string name="reason_obfuscated">אותיות מוסוות</string>
+    <string name="reason_unknown_sender">מספר לא מוכר</string>
+    <string name="reason_foreign">מספר מחו״ל</string>
+    <string name="reason_otp">קוד אימות</string>
+    <string name="reason_personal">הודעה אישית קצרה</string>
+    <string name="reason_model_spam">המודל: נראה כמו ספאם</string>
+    <string name="reason_model_ham">המודל: נראה תקין</string>
+    <string name="reason_blocked_sender">שולח חסום</string>
+    <string name="reason_blocked_word">מילה חסומה</string>
+    <string name="reason_allowed_sender">שולח מאושר</string>
+    <string name="reason_contact">מאנשי הקשר</string>
+</resources>

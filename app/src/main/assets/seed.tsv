@@ -1,0 +1,102 @@
+# Seed training set for the on-device model. Format: spam|ham<TAB>message
+# Synthetic examples modelled on common Israeli SMS spam. Add your own lines freely.
+spam	פרסומת: הלוואה עד 200,000 ש"ח ללא בדיקת BDI! אישור תוך 24 שעות. לפרטים: bit.ly/3xLoan להסרה השב הסר
+spam	פרסומת - גם מוגבלים בבנק יכולים לקבל אשראי חוץ בנקאי! התקשרו עכשיו 053-1234567 להסרה: השב 1
+spam	דואר ישראל: החבילה שלך מעוכבת עקב דמי משלוח שלא שולמו (3.90 ש"ח). להסדרת התשלום: israelpost-il.top/pay
+spam	חבילה ממתינה לך במרכז ההפצה. יש לשלם מכס של 7.50 ש"ח בקישור: did.li/pkgIL
+spam	Israel Post: your parcel is on hold due to unpaid customs fee. Pay now: ilpost-delivery.xyz
+spam	לקוח יקר, חשבונך נחסם עקב פעילות חשודה. יש לאמת את פרטיך בקישור: secure-leumi.online/verify
+spam	הכרטיס שלך הוקפא באופן זמני. לעדכון פרטי הכרטיס היכנס: cutt.ly/cardIL
+spam	זכית! נבחרת לקבל שובר מתנה בשווי 500 ש"ח בסופר. למימוש מיידי: rb.gy/gift500
+spam	מזל טוב! זכית בהגרלת האייפון של החודש. לאיסוף הפרס לחץ כאן: tinyurl.com/winIL
+spam	בונוס הפקדה של 200% + 50 ספינים חינם! הקזינו הכי חם בישראל. הצטרפו: casino-il.vip
+spam	הימורי ספורט בטלגרם 💰 יחס הכי גבוה בארץ, משיכה מיידית. t.me/betsIL
+spam	רוצה רווח יומי של 1,500 ש"ח? מסחר אוטומטי בקריפטו, הצטרפו לקבוצה: chat.whatsapp.com/AbCdEf
+spam	קבוצת השקעות סגורה - סיגנלים למניות חמות, תשואה של 30% בחודש. הצטרפו עכשיו! wa.me/972501112233
+spam	החזר מס ממתין לך! בדיקה חינם תוך דקות. לבדיקת זכאות: bit.ly/mas-hezer
+spam	פרסומת: מבצע רק היום! 70% הנחה על כל החנות. לקנייה: shop-sale.click להסרה השב הסר
+spam	פרסומת: נשארו רק 3 מקומות בסדנה! הירשמו עכשיו בקישור. להסרה שלחו 0
+spam	ה.ל.ו.ו.א.ה מהירה לכל מטרה, גם למוגבלים. חייגו עכשיו 077-1234567
+spam	הלוואות מיידיות עד 50 אלף, ללא ערבים. שלח כן לחזרה מנציג
+spam	איחוד הלוואות ומחזור משכנתא - חיסכון של אלפי שקלים בחודש! לבדיקה חינם השאירו פרטים: bit.ly/mashkanta
+spam	פרסומת: ביטוח רכב בהנחה של עד 40%! השוואת מחירים חינם: cutt.ly/bituah להסרה השב הסר
+spam	היי, ראיתי את הפרופיל שלך. אני רוצה להכיר, דברי איתי כאן: love-chat.site
+spam	Congratulations! You have been selected for a $1000 gift card. Claim now: bit.ly/claimGC
+spam	Your account has been suspended due to unusual activity. Verify your details: secure-login.icu
+spam	Your package could not be delivered. Update your address and pay the delivery fee: dlvry-track.top
+spam	Earn $500 daily from home! Limited spots. Join our group: chat.whatsapp.com/xyz123
+spam	URGENT: Your bank account is locked. Confirm your identity now at bankverify.online
+spam	Free spins waiting! Deposit now and get 300% bonus at the best online casino.
+spam	חברת החשמל: נמצא חוב בחשבונך, יש להסדיר תשלום מיידי למניעת ניתוק: iec-pay.xyz
+spam	עדכון מבנק הפועלים: נדרש אימות חשבון. היכנסו לקישור תוך 24 שעות: poalim-secure.top
+spam	משלוח מאמזון ממתין לאישור. נא לשלם דמי משלוח 2.99 ש"ח: amzn-il.shop
+spam	מבצע ענק! קבלו 3 חודשי נטפליקס חינם. הרשמו כאן: netflx-free.click
+spam	פרסומת: הצטרפו עכשיו למועדון וקבלו מתנה חינם בשווי 200 ש"ח! לפרטים ס.מ.ס חוזר. להסרה השב הסר
+spam	דחוף! זכאות למענק ממשלתי של 4,500 ש"ח. בדקו עכשיו: gov-maanak.info
+spam	פרסומת: דירות חדשות בהנחה מטורפת, הזדמנות אחרונה! לפרטים: 054-9876543. להסרה השב הסר
+spam	הרווחת 50 ש"ח! לחץ לקבלת הכסף לחשבון הביט שלך: bit-pay.online
+spam	שלום, אני מחברת גיוס. משרה מהבית, 3000 ש"ח בשבוע, ללא ניסיון. כתבו לי בוואטסאפ wa.me/447700900123
+spam	Hello dear, I am from the recruitment team. Part-time job, earn 800 per day. Contact on WhatsApp
+spam	פרסומת: סקר קצר וקבל שובר של 100 ש"ח! למילוי הסקר: s.id/seker להסרה השב הסר
+spam	לקוחה יקרה, הזמנתך לא הושלמה. לחצי כאן להשלמת התשלום ולקבלת המוצר: ord-il.top
+spam	משטרת ישראל: נפתח נגדך תיק. לצפייה בפרטים ולהסדרת קנס: police-il.xyz
+spam	פרסומת: ציפורניים ג'ל במבצע 99 ש"ח בלבד! קבעי תור: wa.me/972521234567 להסרה השב הסר
+spam	הגרלה ענקית למשתתפי הסקר - טלוויזיה 65 אינץ'! הצטרפו: rb.gy/tv65
+spam	בלעדי: אפליקציית מסחר שמכפילה את הכסף שלך בשבוע. הורד עכשיו: tradeapp.vip
+spam	מוגבלים? יש פתרון! הלוואה ללא בדיקת BDI עד 100 אלף. התקשרו 03-9999999
+spam	חבר/ה יקר/ה, נותרו לך 2,450 נקודות שפג תוקפן היום! מימוש: points-il.click
+spam	פרסומת: מבצע סופ"ש על מזגנים, התקנה חינם! להזמנה: bit.ly/mazgan להסרה השב הסר
+spam	קבלת כסף מהיר תוך שעה, גם עם עיקולים. לפרטים השב כן
+spam	ווינר משחקים? כאן היחסים טובים יותר! הימורים אונליין בלי הגבלה: betz-il.win
+ham	הקוד שלך לכניסה לאפליקציה הוא 482913. אין למסור את הקוד לאף אחד.
+ham	קוד האימות שלך הוא 5521. הקוד תקף ל-10 דקות.
+ham	Your verification code is 739104. Do not share it with anyone.
+ham	קוד חד פעמי לאישור העסקה: 902117
+ham	היי מה קורה? אתה בא היום לאימון?
+ham	אחי איפה אתה? אנחנו כבר מחכים בכניסה
+ham	אמא אמרה שהאוכל מוכן, תבוא לאכול
+ham	תביא לי את המטען מחר בבקשה
+ham	מזל טוב!! איזה כיף, נתראה במסיבה בשישי
+ham	נפגשים ב-8 ליד הקניון?
+ham	שכחתי את המחברת אצלך, אני אבוא לקחת אחרי בית ספר
+ham	תזכורת: נקבע לך תור לרופא המשפחה ביום שלישי בשעה 10:30. לביטול השב 1
+ham	מכבי: תזכורת לתור לבדיקת דם מחר ב-07:45 בסניף רחובות.
+ham	החבילה שלך הגיעה לנקודת האיסוף ברחוב הרצל 12 רחובות. ניתן לאסוף עד יום חמישי.
+ham	השליח בדרך אליך, צפי הגעה בין 14:00 ל-16:00.
+ham	ההזמנה שלך מספר 12345 נשלחה. מספר מעקב: IL123456789
+ham	הודעה מבית הספר: מחר יום קצר, הלימודים יסתיימו ב-12:00.
+ham	מזכירות בית הספר: אסיפת הורים ביום רביעי ב-18:00 באולם.
+ham	העברת לדני 50 ש"ח בביט. היתרה הנוכחית שלך תעודכן בקרוב.
+ham	התקבל תשלום של 120 ש"ח בכרטיס המסתיים ב-4417 בשופרסל דיל.
+ham	חיוב בכרטיס האשראי: 89.90 ש"ח בסלקום. לפרטים באפליקציה.
+ham	Hey, are you still coming tonight? Let me know
+ham	Running 10 minutes late, sorry!
+ham	Can you send me the homework from today?
+ham	Thanks for the help yesterday, really appreciate it
+ham	happy birthday!! hope you have an amazing day
+ham	תודה רבה על העזרה עם האתר, יצא מעולה
+ham	שלחתי לך את הקבצים במייל, תבדוק כשאתה יכול
+ham	הלקוח אישר את העיצוב, אפשר להתחיל לבנות את האתר
+ham	היי, ראיתי את ההצעה שלך. אפשר לדבר מחר בצהריים?
+ham	אני בחוץ, תפתח את הדלת
+ham	קנית חלב? אם לא תקנה בדרך הביתה
+ham	השיעור מחר בוטל, המורה חולה
+ham	המבחן עבר לשבוע הבא
+ham	משטרת ישראל: הודעה זו נשלחה בעקבות הפנייה שלך במוקד. מספר הפנייה 4471.
+ham	העירייה: עקב עבודות תשתית, תתכן הפסקת מים ביום ראשון בין 9:00 ל-13:00.
+ham	פיקוד העורף: ניתן לחזור לשגרה באזור השפלה.
+ham	הרכב שלך מוכן באוסך, אפשר לבוא לאסוף עד 18:00
+ham	הספר שהזמנת הגיע לספרייה ומחכה לך בדלפק.
+ham	אתה בא לשחק בערב? אני מחובר
+ham	תתקשר אליי כשאתה מתפנה, זה חשוב
+ham	סבבה, נדבר אחר כך
+ham	איפה שמת את המפתחות?
+ham	אני מגיע עוד חצי שעה בערך
+ham	התור שלך במספרה נקבע ליום חמישי ב-17:00. לביטול נא להודיע מראש.
+ham	Your Uber is arriving in 3 minutes. Look for a white Toyota.
+ham	Your appointment is confirmed for Monday at 9:00. Reply C to cancel.
+ham	Your order has shipped and will arrive on Thursday.
+ham	Google verification code: G-118274
+ham	שלום, זה יוסי מהוועד. מחר יש ניקיון של חדר המדרגות, נא לפנות את הנעליים.
+ham	היי, זה המספר החדש שלי, תשמור אותו
+ham	העבודה צריכה להיות מוגשת עד יום ראשון

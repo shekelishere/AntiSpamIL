@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- shield -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M54,26 L76,34 L76,52 C76,66 66,77 54,82 C42,77 32,66 32,52 L32,34 Z" />
+    <!-- message bubble -->
+    <path android:fillColor="#0038B8"
+        android:pathData="M42,44 L66,44 C67.7,44 69,45.3 69,47 L69,59 C69,60.7 67.7,62 66,62 L52,62 L46,67 L46,62 L42,62 C40.3,62 39,60.7 39,59 L39,47 C39,45.3 40.3,44 42,44 Z" />
+    <!-- slash -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3.5" android:strokeLineCap="round"
+        android:pathData="M45,65 L63,41" />
+</vector>

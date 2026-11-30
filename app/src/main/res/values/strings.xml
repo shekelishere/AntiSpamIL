@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Anti-Spam IL</string>
+    <string name="listener_label">Anti-Spam IL spam silencer</string>
+    <string name="channel_silenced">Silenced spam</string>
+    <plurals name="notice_title">
+        <item quantity="one">%d spam SMS silenced today</item>
+        <item quantity="other">%d spam SMS silenced today</item>
+    </plurals>
+
+    <string name="tab_home">Protection</string>
+    <string name="tab_log">Messages</string>
+    <string name="tab_lists">Lists</string>
+    <string name="tab_test">Test</string>
+
+    <string name="protection_on">Protection is on</string>
+    <string name="protection_off">Protection is off</string>
+    <string name="how_it_works">Spam stays in your SMS inbox, but your phone won\'t buzz for it.</string>
+
+    <string name="setup_title">Finish setup</string>
+    <string name="perm_sms">Incoming SMS</string>
+    <string name="perm_sms_desc">Lets the app check each message as it arrives.</string>
+    <string name="perm_contacts">Contacts</string>
+    <string name="perm_contacts_desc">Messages from your contacts are never treated as spam.</string>
+    <string name="perm_notif">Notices</string>
+    <string name="perm_notif_desc">A silent notice when spam is caught.</string>
+    <string name="perm_listener">Notification access</string>
+    <string name="perm_listener_desc">Needed to silence spam notifications from your SMS app.</string>
+    <string name="grant">Allow</string>
+    <string name="granted">Done</string>
+    <string name="restricted_hint">If Android says \"Restricted setting\": open App info, tap ⋮, choose \"Allow restricted settings\", then try again.</string>
+    <string name="app_info">Open App info</string>
+
+    <string name="stats_title">Activity</string>
+    <string name="stats_checked">Checked</string>
+    <string name="stats_spam">Spam</string>
+    <string name="stats_silenced">Silenced</string>
+
+    <string name="sensitivity">Sensitivity</string>
+    <string name="sens_relaxed">Relaxed</string>
+    <string name="sens_balanced">Balanced</string>
+    <string name="sens_strict">Strict</string>
+    <string name="sensitivity_desc">Strict catches more spam but may flag a real message now and then.</string>
+
+    <string name="options_title">Options</string>
+    <string name="opt_trust_contacts">Never flag my contacts</string>
+    <string name="opt_block_intl">Block all foreign numbers</string>
+    <string name="opt_notice">Show a silent notice for caught spam</string>
+
+    <string name="model_title">Learning model</string>
+    <string name="model_info">Learned from %1$d spam and %2$d normal examples. Every correction you make teaches it.</string>
+    <string name="model_reset">Reset model</string>
+    <string name="model_reset_confirm">This forgets everything you taught it and goes back to the built-in examples.</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="log_filter_spam">Spam</string>
+    <string name="log_filter_all">All</string>
+    <string name="log_clear">Clear</string>
+    <string name="log_empty">Nothing here yet. New SMS will show up as they arrive.</string>
+    <string name="label_not_spam">Not spam</string>
+    <string name="label_spam">Spam</string>
+    <string name="allow_sender">Always allow</string>
+    <string name="block_sender">Block sender</string>
+    <string name="tag_silenced">Silenced</string>
+    <string name="you_marked_spam">You said: spam</string>
+    <string name="you_marked_ham">You said: not spam</string>
+    <string name="spam_chance">%d%% spam</string>
+
+    <string name="lists_blocked_senders">Blocked senders</string>
+    <string name="lists_allowed_senders">Always allowed</string>
+    <string name="lists_blocked_keywords">Blocked words</string>
+    <string name="lists_sender_hint">Number or sender name</string>
+    <string name="lists_keyword_hint">Word or phrase</string>
+    <string name="lists_empty">Empty. Tap an item to remove it.</string>
+    <string name="add">Add</string>
+    <string name="remove">Remove</string>
+
+    <string name="test_title">Try a message</string>
+    <string name="test_sender">Sender</string>
+    <string name="test_body">Message text</string>
+    <string name="test_check">Check</string>
+    <string name="verdict_spam">Spam</string>
+    <string name="verdict_ham">Looks fine</string>
+    <string name="teach_spam">Teach: spam</string>
+    <string name="teach_ham">Teach: not spam</string>
+    <string name="taught">Saved. The model learned from this.</string>
+
+    <string name="reason_ad_label">Marked as an ad (פרסומת)</string>
+    <string name="reason_removal">Has an unsubscribe line</string>
+    <string name="reason_short_link">Shortened link</string>
+    <string name="reason_bad_domain">Suspicious website</string>
+    <string name="reason_has_link">Contains a link</string>
+    <string name="reason_link_stranger">Link from an unknown number</string>
+    <string name="reason_group_invite">Group invite (WhatsApp/Telegram)</string>
+    <string name="reason_loan">Loan offer</string>
+    <string name="reason_job">Too-good-to-be-true job</string>
+    <string name="reason_gambling">Gambling</string>
+    <string name="reason_investment">Investment or crypto pitch</string>
+    <string name="reason_parcel">Fake parcel payment</string>
+    <string name="reason_prize">\"You won\" prize</string>
+    <string name="reason_phishing">Asks you to verify your account</string>
+    <string name="reason_urgency">Pressure to act now</string>
+    <string name="reason_obfuscated">Disguised letters</string>
+    <string name="reason_unknown_sender">Unknown number</string>
+    <string name="reason_foreign">Foreign number</string>
+    <string name="reason_otp">Verification code</string>
+    <string name="reason_personal">Short personal message</string>
+    <string name="reason_model_spam">Model: looks like spam</string>
+    <string name="reason_model_ham">Model: looks normal</string>
+    <string name="reason_blocked_sender">Blocked sender</string>
+    <string name="reason_blocked_word">Blocked word</string>
+    <string name="reason_allowed_sender">Allowed sender</string>
+    <string name="reason_contact">From a contact</string>
+</resources>
