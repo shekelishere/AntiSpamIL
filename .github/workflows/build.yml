@@ -22,6 +22,21 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # With the DEBUG_KEYSTORE_B64 secret set, every build is signed with the
+      # same key, so new APKs install over the old app and keep its data.
+      # Without it, the runner makes a random key and updates need an uninstall.
+      - name: Use the fixed signing key
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_B64" ]; then
+            mkdir -p ~/.android
+            echo "$DEBUG_KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+            echo "Signing with the fixed key"
+          else
+            echo "::warning::DEBUG_KEYSTORE_B64 secret not set; APK is signed with a random key"
+          fi
+
       - name: Run tests and build APK
         run: |
           chmod +x gradlew
@@ -38,5 +53,5 @@ jobs:
         with:
           tag_name: build-${{ github.run_number }}
           name: Anti-Spam IL build ${{ github.run_number }}
-          body: Download AntiSpamIL.apk below and open it on your phone.
+          body: Download AntiSpamIL.apk below and open it on your phone. Version 1.${{ github.run_number }}.
           files: AntiSpamIL.apk

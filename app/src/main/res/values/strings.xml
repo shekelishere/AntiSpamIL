@@ -125,4 +125,10 @@
     <string name="opt_flood_mute">Switch on Do Not Disturb during an attack</string>
     <string name="opt_flood_mute_desc">Stops every buzz until it\'s over, then switches back. Calls and messages from people your Do Not Disturb settings allow still come through.</string>
     <string name="reason_flood">Part of an SMS bombing</string>
+    <string name="reason_brand">Pretends to be a bank or company, links elsewhere</string>
+    <string name="reason_code_theft">Asks you to pass on a code (account takeover)</string>
+    <string name="reason_bill">Fake debt, fine or toll payment</string>
+    <string name="reason_official_link">Links only to the real official website</string>
+    <string name="notice_action_not_spam">Not spam</string>
+    <string name="notice_marked_not_spam">Got it. Messages from %1$s will get through from now on.</string>
 </resources>

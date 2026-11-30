@@ -34,6 +34,10 @@
             </intent-filter>
         </receiver>
 
+        <receiver
+            android:name=".app.NoticeActionReceiver"
+            android:exported="false" />
+
         <service
             android:name=".app.SpamNotificationListener"
             android:exported="true"

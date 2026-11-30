@@ -22,6 +22,10 @@ fun reasonLabel(r: Reason): Int = when (r) {
     Reason.PHISHING -> R.string.reason_phishing
     Reason.URGENCY -> R.string.reason_urgency
     Reason.OBFUSCATED -> R.string.reason_obfuscated
+    Reason.BRAND_IMPERSONATION -> R.string.reason_brand
+    Reason.CODE_THEFT -> R.string.reason_code_theft
+    Reason.BILL_SCAM -> R.string.reason_bill
+    Reason.OFFICIAL_LINK -> R.string.reason_official_link
     Reason.UNKNOWN_SENDER -> R.string.reason_unknown_sender
     Reason.INTERNATIONAL_SENDER -> R.string.reason_foreign
     Reason.VERIFICATION_CODE -> R.string.reason_otp

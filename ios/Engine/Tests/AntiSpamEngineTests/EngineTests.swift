@@ -16,7 +16,7 @@ final class EngineTests: XCTestCase {
 
     override func setUpWithError() throws {
         engine = SpamEngine()
-        XCTAssertEqual(engine.trainFromTSV(try read("app/src/main/assets/seed.tsv")), 100)
+        XCTAssertEqual(engine.trainFromTSV(try read("app/src/main/assets/seed.tsv")), 143)
     }
 
     func testHoldoutAccuracy() throws {
@@ -60,6 +60,44 @@ final class EngineTests: XCTestCase {
         let before = engine.model.score(text)
         for _ in 0..<3 { engine.model.learn(text, isSpam: true) }
         XCTAssertGreaterThan(engine.model.score(text), before)
+    }
+
+    func testFakeBrandLinksAreCaughtButRealOnesAreNot() {
+        let fake = engine.classify(sender: "Leumi", body: "בנק לאומי: יש לעדכן את פרטיך כאן leumi.co.il.secure-login.com", config: config)
+        XCTAssertTrue(fake.isSpam)
+        XCTAssertTrue(fake.reasons.contains(.brandImpersonation))
+        let real = engine.classify(sender: "Leumi", body: "בנק לאומי: הדוח השנתי שלך זמין באתר leumi.co.il", config: config)
+        XCTAssertFalse(real.isSpam)
+        XCTAssertTrue(real.reasons.contains(.officialLink))
+        XCTAssertTrue(engine.classify(sender: "BTL", body: "ביטוח לאומי: פרטים באתר btl.gov.il", config: config).reasons.contains(.officialLink))
+    }
+
+    func testCodeTheftIsCaughtButRealCodesAreNot() {
+        let theft = engine.classify(sender: "0531112222", body: "היי, שלחתי לך בטעות קוד. תעביר לי את הקוד שקיבלת?", config: config)
+        XCTAssertTrue(theft.isSpam)
+        XCTAssertTrue(theft.reasons.contains(.codeTheft))
+        let otp = engine.classify(sender: "WhatsApp", body: "קוד האימות שלך הוא 552-118. אין למסור את הקוד שקיבלת לאף אחד", config: config)
+        XCTAssertFalse(otp.isSpam)
+        XCTAssertTrue(otp.reasons.contains(.verificationCode))
+        XCTAssertTrue(Rules.looksLikeCode("Your WhatsApp code: 552-118"))
+    }
+
+    func testFancyFontsAndLookAlikesAreUnmasked() {
+        XCTAssertEqual(TextNormalizer.compact("𝐋𝐨𝐚𝐧"), "loan")
+        XCTAssertEqual(TextNormalizer.clean("ｂｉｔ．ｌｙ"), "bit.ly")
+        let cyrillic = engine.classify(sender: "0521231234", body: "Lеumi: verify your account now", config: config)  // Cyrillic "е"
+        XCTAssertTrue(cyrillic.reasons.contains(.obfuscated))
+    }
+
+    func testLinkHostsAreParsedSafely() {
+        XCTAssertEqual(TextNormalizer.findUrls("פרטים ב btl.gov.il/x").map(TextNormalizer.hostOf), ["btl.gov.il"])
+        XCTAssertEqual(TextNormalizer.hostOf("https://leumi.co.il@evil.com/login"), "evil.com")
+        XCTAssertEqual(TextNormalizer.hostOf("http://leumi:pass@evil.com:8080/x"), "evil.com")
+        XCTAssertTrue(TextNormalizer.hostIs("www2.leumi.co.il", "leumi.co.il"))
+        XCTAssertFalse(TextNormalizer.hostIs("leumi.co.il.evil.xyz", "leumi.co.il"))
+        XCTAssertFalse(TextNormalizer.hostIs("myleumi.co.il", "leumi.co.il"))
+        let ip = engine.classify(sender: "0507770000", body: "החזר מס ממתין לך: http://185.22.14.9/mas", config: config)
+        XCTAssertTrue(ip.reasons.contains(.suspiciousDomain))
     }
 
     // MARK: SMS bombing

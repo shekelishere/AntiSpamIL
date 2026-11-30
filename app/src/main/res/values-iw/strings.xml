@@ -127,4 +127,10 @@
     <string name="opt_flood_mute">להפעיל ״נא לא להפריע״ בזמן הפצצה</string>
     <string name="opt_flood_mute_desc">עוצר כל רטט עד שזה נגמר, ואז מחזיר את המצב. שיחות והודעות ממי שמאושר בהגדרות ״נא לא להפריע״ עדיין יעברו.</string>
     <string name="reason_flood">חלק מהפצצת SMS</string>
+    <string name="reason_brand">מתחזה לבנק או לחברה, עם קישור לאתר אחר</string>
+    <string name="reason_code_theft">מבקש להעביר קוד (השתלטות על חשבון)</string>
+    <string name="reason_bill">חוב, קנס או אגרה מזויפים</string>
+    <string name="reason_official_link">קישור רק לאתר הרשמי האמיתי</string>
+    <string name="notice_action_not_spam">לא ספאם</string>
+    <string name="notice_marked_not_spam">הבנתי. הודעות מ-%1$s יעברו מעכשיו.</string>
 </resources>

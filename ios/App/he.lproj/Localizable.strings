@@ -60,6 +60,10 @@
 "Asks you to verify your account" = "בקשה לאמת פרטי חשבון";
 "Pressure to act now" = "לחץ לפעול מיד";
 "Disguised letters" = "אותיות מוסוות";
+"Pretends to be a bank or company, links elsewhere" = "מתחזה לבנק או לחברה, עם קישור לאתר אחר";
+"Asks you to pass on a code (account takeover)" = "מבקש להעביר קוד (השתלטות על חשבון)";
+"Fake debt, fine or toll payment" = "חוב, קנס או אגרה מזויפים";
+"Links only to the real official website" = "קישור רק לאתר הרשמי האמיתי";
 "Unknown number" = "מספר לא מוכר";
 "Foreign number" = "מספר מחו״ל";
 "Verification code" = "קוד אימות";

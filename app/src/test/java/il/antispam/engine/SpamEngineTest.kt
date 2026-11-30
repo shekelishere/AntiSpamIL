@@ -71,6 +71,50 @@ class SpamEngineTest {
         assertEquals(engine.model.score(t), copy.score(t), 1e-9)
     }
 
+    @Test
+    fun fakeBrandLinksAreCaughtButRealOnesAreNot() {
+        val fake = engine.classify("Leumi", "בנק לאומי: יש לעדכן את פרטיך כאן leumi.co.il.secure-login.com", false, config)
+        assertTrue(fake.isSpam)
+        assertTrue(Reason.BRAND_IMPERSONATION in fake.reasons)
+        val real = engine.classify("Leumi", "בנק לאומי: הדוח השנתי שלך זמין באתר leumi.co.il", false, config)
+        assertFalse(real.isSpam)
+        assertTrue(Reason.OFFICIAL_LINK in real.reasons)
+        // Government sites count as real for every organisation.
+        assertTrue(Reason.OFFICIAL_LINK in engine.classify("BTL", "ביטוח לאומי: פרטים באתר btl.gov.il", false, config).reasons)
+    }
+
+    @Test
+    fun codeTheftIsCaughtButRealCodesAreNot() {
+        val theft = engine.classify("0531112222", "היי, שלחתי לך בטעות קוד. תעביר לי את הקוד שקיבלת?", false, config)
+        assertTrue(theft.isSpam)
+        assertTrue(Reason.CODE_THEFT in theft.reasons)
+        // Real OTPs often say "don't share the code you received" — still not spam.
+        val otp = engine.classify("WhatsApp", "קוד האימות שלך הוא 552-118. אין למסור את הקוד שקיבלת לאף אחד", false, config)
+        assertFalse(otp.isSpam)
+        assertTrue(Reason.VERIFICATION_CODE in otp.reasons)
+        assertTrue(Rules.looksLikeCode("Your WhatsApp code: 552-118"))
+    }
+
+    @Test
+    fun fancyFontsAndLookAlikesAreUnmasked() {
+        assertEquals("loan", TextNormalizer.compact("𝐋𝐨𝐚𝐧"))
+        assertEquals("bit.ly", TextNormalizer.clean("ｂｉｔ．ｌｙ"))
+        val cyrillic = engine.classify("0521231234", "Lеumi: verify your account now", false, config)  // Cyrillic "е"
+        assertTrue(Reason.OBFUSCATED in cyrillic.reasons)
+    }
+
+    @Test
+    fun linkHostsAreParsedSafely() {
+        assertEquals("btl.gov.il", TextNormalizer.hostOf(TextNormalizer.findUrls("פרטים ב btl.gov.il/x").single()))
+        assertEquals("evil.com", TextNormalizer.hostOf("https://leumi.co.il@evil.com/login"))
+        assertEquals("evil.com", TextNormalizer.hostOf("http://leumi:pass@evil.com:8080/x"))
+        assertTrue(TextNormalizer.hostIs("www2.leumi.co.il", "leumi.co.il"))
+        assertFalse(TextNormalizer.hostIs("leumi.co.il.evil.xyz", "leumi.co.il"))
+        assertFalse(TextNormalizer.hostIs("myleumi.co.il", "leumi.co.il"))
+        val ip = engine.classify("0507770000", "החזר מס ממתין לך: http://185.22.14.9/mas", false, config)
+        assertTrue(Reason.SUSPICIOUS_DOMAIN in ip.reasons)
+    }
+
     // ---------- SMS bombing ----------
 
     private val codes = listOf(

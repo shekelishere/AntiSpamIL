@@ -18,9 +18,15 @@ If someone floods your number (types it into dozens of sites so you get a storm 
 - "Your account/card is blocked, verify here" phishing
 - Loans (ללא בדיקת BDI, מוגבלים), gambling, crypto/investment groups, "work from home" scams
 - "זכית!" prizes, shortened links (bit.ly, cutt.ly, did.li…), sketchy domains (.xyz, .top, .click…)
-- Tricks like `ה.ל.ו.ו.א.ה`, spaced-out letters, niqqud and invisible characters
+- Fake bank / Israel Post / Kvish 6 / ביטוח לאומי / Netflix / PayPal messages: the message names the organisation but the link goes to some other site (`leumi-secure.com`, `kvish6-pay.top`)
+- Fake debts, parking fines, toll bills and "your power will be cut off" notices with a payment link
+- The WhatsApp-takeover trick: "I sent you a code by mistake, can you send it to me?"
+- Links to bare IP addresses or punycode (`xn--`) look-alike domains
+- Tricks like `ה.ל.ו.ו.א.ה`, spaced-out letters, niqqud, invisible characters, 𝐟𝐚𝐧𝐜𝐲 𝐟𝐨𝐧𝐭𝐬, full-width letters and Cyrillic look-alikes (`Lеumi`)
 
-It never flags verification codes (קוד אימות), and by default trusts your contacts.
+It never flags verification codes (קוד אימות, including WhatsApp-style `123-456`), and by default trusts your contacts. Messages whose links all go to the organisation's real website (leumi.co.il, israelpost.co.il, gov.il…) count as safer.
+
+If something is silenced by mistake, tap **Not spam** on the silenced-message notice: the model learns from it and that sender always gets through from then on.
 
 ## How it decides
 
@@ -35,6 +41,10 @@ It never flags verification codes (קוד אימות), and by default trusts you
 2. Plug in your phone with USB debugging on and press **Run**, or use **Build → Build APK(s)** and copy the APK to the phone.
 3. In the app's **Protection** tab, tap **Allow** for each permission, and turn on **Notification access**.
 4. If Android shows **"Restricted setting"** (sideloaded apps on Android 13+): Settings → Apps → Anti-Spam IL → ⋮ → **Allow restricted settings**, then try again.
+
+## Updating
+
+Every GitHub build has a higher version number (1.N), so a new APK installs as an update. For that to work the APK must be signed with the same key every time: put a keystore (base64) in the repository secret `DEBUG_KEYSTORE_B64`. Without that secret, each build gets a random key and you have to uninstall the old app first (which erases what it learned).
 
 ## Limits
 

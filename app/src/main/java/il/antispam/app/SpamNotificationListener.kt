@@ -68,7 +68,7 @@ class SpamNotificationListener : NotificationListenerService() {
             handler.removeCallbacks(floodCheck)
             handler.postDelayed(floodCheck, CHECK_EVERY_MS)
         } else {
-            Notifier.showSilenced(this, sender, body)
+            Notifier.showSilenced(this, result.entryId, sender, body)
         }
     }
 

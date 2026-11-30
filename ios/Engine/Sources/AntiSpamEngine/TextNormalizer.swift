@@ -29,7 +29,7 @@ enum TextNormalizer {
     private static let invisible = Rx(#"[\x{00AD}\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2069}\x{FEFF}]"#)
     private static let whitespace = Rx(#"\s+"#)
     static let url = Rx(
-        #"\b((?:https?://|www\.)\S+|[a-z0-9-]{2,}(?:\.[a-z0-9-]{2,})*\.(?:com|co\.il|org|net|info|xyz|top|click|link|icu|shop|online|site|live|ly|me|gl|gd|io|cc|to|app|li|uz|id|at|in|ru|cn|vip|bet|win|gy|ee|de|fr|ws|su|pw|tk|ml|ga|cf|buzz|club|cfd|sbs|rest|monster)(?:/\S*)?)"#,
+        #"\b((?:https?://|www\.)\S+|[a-z0-9-]{2,}(?:\.[a-z0-9-]{2,})*\.(?:com|co\.il|gov\.il|org\.il|muni\.il|ac\.il|net\.il|org|net|info|xyz|top|click|link|icu|shop|online|site|live|ly|me|gl|gd|io|cc|to|app|li|uz|id|at|in|ru|cn|vip|bet|win|gy|ee|de|fr|ws|su|pw|tk|ml|ga|cf|buzz|club|cfd|sbs|rest|monster|cyou|bond|lat|support|loan|mobi)(?:/\S*)?)"#,
         caseInsensitive: true
     )
     private static let phone = Rx(#"(?:\+?972[-\s]?|0)(?:[23489]|5\d|7\d)[-\s]?\d{3}[-\s]?\d{4}"#)
@@ -37,9 +37,15 @@ enum TextNormalizer {
 
     private static let finals: [Character: Character] = ["ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ"]
 
-    /// Lowercase, no niqqud, no invisible chars, Hebrew final letters folded.
+    /// Fancy-font and full-width letters folded to plain ones (Unicode NFKC).
+    /// Spammers use them to slip past keyword filters.
+    static func fold(_ text: String) -> String {
+        invisible.replace(text, with: "").precomposedStringWithCompatibilityMapping
+    }
+
+    /// Lowercase, no niqqud, no invisible chars, fancy fonts folded, Hebrew final letters folded.
     static func clean(_ text: String) -> String {
-        var t = invisible.replace(text, with: "")
+        var t = fold(text)
         t = niqqud.replace(t, with: "")
         t = t.lowercased()
         t = String(t.map { finals[$0] ?? $0 })
@@ -61,7 +67,23 @@ enum TextNormalizer {
     }
 
     static func findUrls(_ text: String) -> [String] {
-        url.all(invisible.replace(text, with: "")).map { $0.lowercased() }
+        url.all(fold(text)).map { $0.lowercased() }
+    }
+
+    /// "https://www.Leumi.co.il/x?y" -> "leumi.co.il"
+    static func hostOf(_ url: String) -> String {
+        var u = url.lowercased()
+        for p in ["https://", "http://", "www."] where u.hasPrefix(p) { u.removeFirst(p.count) }
+        for c in ["/", "?", "#"] as [Character] { if let i = u.firstIndex(of: c) { u = String(u[..<i]) } }
+        if let i = u.lastIndex(of: "@") { u = String(u[u.index(after: i)...]) }
+        if let i = u.firstIndex(of: ":") { u = String(u[..<i]) }
+        while let last = u.last, ".,!)".contains(last) { u.removeLast() }
+        return u
+    }
+
+    /// True if `host` is `domain` itself or one of its subdomains (so "leumi.co.il.evil.xyz" is not).
+    static func hostIs(_ host: String, _ domain: String) -> Bool {
+        host == domain || host.hasSuffix("." + domain)
     }
 
     private static func isNumericChar(_ c: Character) -> Bool { c.isASCII && (c.isNumber || "+-() ".contains(c)) }

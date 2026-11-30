@@ -4,6 +4,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// GitHub Actions numbers every run, so each published APK is newer than the
+// last one and Android installs it as an update (local builds stay at 1).
+val ciBuild = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull()
+
 android {
     namespace = "il.antispam"
     compileSdk = 35
@@ -12,8 +16,8 @@ android {
         applicationId = "il.antispam"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = ciBuild ?: 1
+        versionName = if (ciBuild != null) "1.$ciBuild" else "1.0-dev"
     }
 
     buildTypes {

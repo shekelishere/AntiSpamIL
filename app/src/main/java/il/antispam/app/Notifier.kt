@@ -20,7 +20,7 @@ object Notifier {
     private const val NOTICE_ID = 1001
 
     @SuppressLint("MissingPermission")
-    fun showSilenced(ctx: Context, sender: String, body: String) {
+    fun showSilenced(ctx: Context, entryId: Long, sender: String, body: String) {
         val repo = Repo.get(ctx)
         if (!repo.settings.value.showSilencedNotice) return
         if (Build.VERSION.SDK_INT >= 33 &&
@@ -38,12 +38,21 @@ object Notifier {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
+        // One tap fixes a mistake: teaches the model and always lets this sender through.
+        val notSpam = PendingIntent.getBroadcast(
+            ctx, 2,
+            Intent(ctx, NoticeActionReceiver::class.java)
+                .setAction(NoticeActionReceiver.ACTION_NOT_SPAM)
+                .putExtra(NoticeActionReceiver.EXTRA_ENTRY_ID, entryId),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
         val count = repo.silencedLast24h().coerceAtLeast(1)
         val notice = NotificationCompat.Builder(ctx, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_shield)
             .setContentTitle(ctx.resources.getQuantityString(R.plurals.notice_title, count, count))
             .setContentText("$sender: ${body.take(80)}")
             .setContentIntent(open)
+            .addAction(0, ctx.getString(R.string.notice_action_not_spam), notSpam)
             .setAutoCancel(true)
             .setSilent(true)
             .setPriority(NotificationCompat.PRIORITY_MIN)
@@ -83,6 +92,10 @@ object Notifier {
             NotificationManagerCompat.from(ctx).notify(FLOOD_ID, notice)
         } catch (e: SecurityException) {
         }
+    }
+
+    fun clearSilenced(ctx: Context) {
+        NotificationManagerCompat.from(ctx).cancel(NOTICE_ID)
     }
 
     fun clearFlood(ctx: Context) {
