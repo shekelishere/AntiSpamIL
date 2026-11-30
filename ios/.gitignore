@@ -1,0 +1,6 @@
+*.xcodeproj
+build/
+Payload/
+.build/
+App/Info.plist
+MessageFilter/Info.plist

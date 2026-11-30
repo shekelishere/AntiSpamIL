@@ -49,3 +49,9 @@ It never flags verification codes (קוד אימות), and by default trusts you
 ## Make it smarter
 
 Add lines to `app/src/main/assets/seed.tsv` (`spam<TAB>text` or `ham<TAB>text`), then tap **Reset model** in the app to retrain from the new seed set. Real spam you've received is the best training data.
+
+## iPhone version
+
+The `ios/` folder has the iPhone app: a SwiftUI app plus an SMS filter extension (Apple's IdentityLookup message filter). It uses a Swift copy of the same engine, tested on the same data. GitHub builds an unsigned `.ipa` on every push (see Releases); install it with Sideloadly or AltStore.
+
+iOS is stricter than Android: the filter only sees SMS from numbers that aren't in your contacts, and it can't keep memory between messages. So the bombing protection is mainly a manual **shield** you switch on in the app.

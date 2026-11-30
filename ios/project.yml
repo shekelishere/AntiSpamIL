@@ -1,0 +1,70 @@
+# XcodeGen spec. GitHub Actions runs `xcodegen generate` to make the Xcode project.
+name: AntiSpamIL
+options:
+  bundleIdPrefix: il.antispam
+  developmentLanguage: en
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Manual
+targets:
+  AntiSpamIL:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Shared
+      - path: Engine/Sources/AntiSpamEngine
+      - path: ../app/src/main/assets/seed.tsv
+        buildPhase: resources
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Anti-Spam IL
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, he]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+    entitlements:
+      path: App/AntiSpamIL.entitlements
+      properties:
+        com.apple.security.application-groups: [group.il.antispam.ios]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: il.antispam.ios
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - target: MessageFilter
+  MessageFilter:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: MessageFilter
+      - path: Shared
+      - path: Engine/Sources/AntiSpamEngine
+      - path: ../app/src/main/assets/seed.tsv
+        buildPhase: resources
+    info:
+      path: MessageFilter/Info.plist
+      properties:
+        CFBundleDisplayName: Anti-Spam IL
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.identitylookup.message-filter
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).MessageFilterExtension
+    entitlements:
+      path: MessageFilter/MessageFilter.entitlements
+      properties:
+        com.apple.security.application-groups: [group.il.antispam.ios]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: il.antispam.ios.MessageFilter
