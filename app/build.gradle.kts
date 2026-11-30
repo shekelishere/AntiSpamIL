@@ -20,6 +20,19 @@ android {
         versionName = if (ciBuild != null) "1.$ciBuild" else "1.0-dev"
     }
 
+    signingConfigs {
+        // CI passes the fixed keystore (from the DEBUG_KEYSTORE_B64 secret) here so
+        // every APK is signed with the same key and installs over the previous one.
+        getByName("debug") {
+            System.getenv("DEBUG_KEYSTORE_PATH")?.let { path ->
+                storeFile = file(path)
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
