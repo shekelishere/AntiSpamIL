@@ -121,7 +121,7 @@ enum Rules {
         "קנס", "ניתוק", "עיקול", "הוצאה לפועל", "לפני אכיפה", "unpaid toll", "toll", "overdue",
         "outstanding balance", "parking fine", "final notice"
     )
-    private static let codeWords =kw("קוד", "סיסמה", "אימות", "code", "pin", "otp", "login", "verify", "verification", "passcode")
+    private static let codeWords = kw("קוד", "סיסמה", "אימות", "code", "pin", "otp", "login", "verify", "verification", "passcode")
 
     /// 4–8 digits, or WhatsApp-style "123-456".
     private static let codeDigits = Rx(#"(?<!\d)(?:\d{4,8}|\d{3}[- ]\d{3})(?!\d)"#)
@@ -160,20 +160,23 @@ enum Rules {
             && hosts.allSatisfy { h in allOfficialDomains.contains { TextNormalizer.hostIs(h, $0) } }
         if hasUrl {
             hits.append(.init(reason: .hasLink, weight: israeliOnly ? 0.2 : 0.6))
-            if hosts.contains(where: { h in badTlds.contains { h.hasSuffix($0) } || ipHost.matches(h) || h.contains("xn--") }) {
+            if hosts.contains(where: { (h: String) -> Bool in
+                badTlds.contains(where: { h.hasSuffix($0) }) || ipHost.matches(h) || h.contains("xn--")
+            }) {
                 hits.append(.init(reason: .suspiciousDomain, weight: 1.4))
             }
             if stranger && !israeliOnly { hits.append(.init(reason: .linkFromStranger, weight: 0.9)) }
             if officialOnly { hits.append(.init(reason: .officialLink, weight: -1.6)) }
         }
         let named = brands.filter { b in b.names.contains { compact.contains($0) } }
-        let notTheirs = hosts.filter { h in
-            !named.contains { b in b.domains.contains { TextNormalizer.hostIs(h, $0) } }
-                && !officialSuffixes.contains { TextNormalizer.hostIs(h, $0) }
+        let notTheirs = hosts.filter { (h: String) -> Bool in
+            let theirs = named.contains { b in b.domains.contains { TextNormalizer.hostIs(h, $0) } }
+            let government = officialSuffixes.contains { TextNormalizer.hostIs(h, $0) }
+            return !theirs && !government
         }
         if !named.isEmpty && !notTheirs.isEmpty {
             // Scam sites are rarely on Israeli (.il) domains, so those count for less.
-            let weight = notTheirs.allSatisfy { $0.hasSuffix(".il") } ? 1.0 : 2.4
+            let weight = notTheirs.allSatisfy({ $0.hasSuffix(".il") }) ? 1.0 : 2.4
             hits.append(.init(reason: .brandImpersonation, weight: weight))
         }
         if anyIn(waGroup, compact) || urls.contains(where: { $0.contains("chat.whatsapp.com") || $0.contains("t.me/") }) {
