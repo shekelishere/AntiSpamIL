@@ -112,4 +112,19 @@
     <string name="reason_blocked_word">מילה חסומה</string>
     <string name="reason_allowed_sender">שולח מאושר</string>
     <string name="reason_contact">מאנשי הקשר</string>
+    <string name="channel_flood">התראות הפצצת SMS</string>
+    <string name="flood_active_title">הפצצת SMS נחסמה</string>
+    <plurals name="flood_notice_text">
+        <item quantity="one">הודעה אחת הושתקה. אנשי הקשר שלך עדיין עוברים.</item>
+        <item quantity="two">%d הודעות הושתקו. אנשי הקשר שלך עדיין עוברים.</item>
+        <item quantity="other">%d הודעות הושתקו. אנשי הקשר שלך עדיין עוברים.</item>
+    </plurals>
+    <string name="flood_card_desc">מישהו מציף את המספר שלך. %1$d הודעות הושתקו מאז %2$s. אנשי הקשר עדיין עוברים, והמגן נכבה אחרי 5 דקות של שקט.</string>
+    <string name="flood_stop">לכבות את המגן עכשיו</string>
+    <string name="flood_title">מגן הפצצות</string>
+    <string name="opt_flood">השתקת הפצצות SMS</string>
+    <string name="opt_flood_desc">אם שולחים לא מוכרים שולחים 6 הודעות ומעלה, או שמגיעים קודי אימות מכמה שירותים, תוך 2 דקות, השאר מושתקות.</string>
+    <string name="opt_flood_mute">להפעיל ״נא לא להפריע״ בזמן הפצצה</string>
+    <string name="opt_flood_mute_desc">עוצר כל רטט עד שזה נגמר, ואז מחזיר את המצב. שיחות והודעות ממי שמאושר בהגדרות ״נא לא להפריע״ עדיין יעברו.</string>
+    <string name="reason_flood">חלק מהפצצת SMS</string>
 </resources>

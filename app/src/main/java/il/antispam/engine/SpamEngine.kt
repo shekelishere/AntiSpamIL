@@ -10,9 +10,11 @@ data class EngineConfig(
     val allowedSenders: Set<String> = emptySet(),
     val blockedKeywords: Set<String> = emptySet(),
     val blockInternational: Boolean = false,
+    /** Silence bursts of messages/codes from unknown senders (SMS bombing). */
+    val floodProtection: Boolean = true,
 )
 
-enum class Source { ALLOW_LIST, BLOCK_LIST, CONTACT, ENGINE }
+enum class Source { ALLOW_LIST, BLOCK_LIST, CONTACT, FLOOD, ENGINE }
 
 data class Verdict(
     val isSpam: Boolean,
@@ -24,9 +26,23 @@ data class Verdict(
 )
 
 /** Combines the user's lists, the Israeli rules and the learned model into one verdict. */
-class SpamEngine(val model: NaiveBayes = NaiveBayes()) {
+class SpamEngine(
+    val model: NaiveBayes = NaiveBayes(),
+    val flood: FloodGuard = FloodGuard(),
+) {
 
-    fun classify(sender: String, body: String, senderIsContact: Boolean, config: EngineConfig): Verdict {
+    /**
+     * @param track false for "what if" checks (the Test screen) so they don't
+     *   count towards SMS-bombing detection.
+     */
+    fun classify(
+        sender: String,
+        body: String,
+        senderIsContact: Boolean,
+        config: EngineConfig,
+        now: Long = System.currentTimeMillis(),
+        track: Boolean = true,
+    ): Verdict {
         val s = TextNormalizer.normalizeSender(sender)
 
         if (config.allowedSenders.any { TextNormalizer.normalizeSender(it) == s }) {
@@ -47,6 +63,10 @@ class SpamEngine(val model: NaiveBayes = NaiveBayes()) {
         }
 
         val hits = Rules.evaluate(sender, body, senderIsContact)
+        if (config.floodProtection && track && flood.record(now, sender, body)) {
+            val reasons = listOf(Reason.FLOOD) + hits.filter { it.weight > 0 }.map { it.reason }
+            return Verdict(true, 1.0, reasons, 0.0, 0.0, Source.FLOOD)
+        }
         val ruleScore = hits.sumOf { it.weight }
         val modelScore = model.score(body)
 

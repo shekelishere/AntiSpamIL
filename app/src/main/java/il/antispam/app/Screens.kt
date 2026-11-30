@@ -52,6 +52,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -71,6 +72,9 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import kotlinx.coroutines.delay
+import java.text.DateFormat
+import java.util.Date
 import il.antispam.R
 import il.antispam.engine.Verdict
 
@@ -82,6 +86,15 @@ fun HomeScreen(repo: Repo, modifier: Modifier) {
     val settings by repo.settings.collectAsState()
     val log by repo.log.collectAsState()
     val modelInfo by repo.modelInfo.collectAsState()
+    val flood by repo.flood.collectAsState()
+
+    // The shield ends on its own after a quiet period; re-check while it's on screen.
+    LaunchedEffect(flood != null) {
+        while (flood != null) {
+            delay(30_000)
+            repo.refreshFlood()
+        }
+    }
 
     var refresh by remember { mutableIntStateOf(0) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { refresh++ }
@@ -103,6 +116,33 @@ fun HomeScreen(repo: Repo, modifier: Modifier) {
         modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        flood?.let { f ->
+            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.error)) {
+                Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Filled.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.onError)
+                        Spacer(Modifier.width(10.dp))
+                        Text(
+                            stringResource(R.string.flood_active_title),
+                            style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onError,
+                        )
+                    }
+                    Text(
+                        stringResource(
+                            R.string.flood_card_desc, f.silenced,
+                            DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(f.since)),
+                        ),
+                        color = MaterialTheme.colorScheme.onError,
+                    )
+                    OutlinedButton(onClick = {
+                        repo.stopFlood()
+                        SpamNotificationListener.endFloodNow()
+                    }) { Text(stringResource(R.string.flood_stop), color = MaterialTheme.colorScheme.onError) }
+                }
+            }
+        }
+
         val active = settings.enabled && smsOk && listenerOk
         Card(
             colors = CardDefaults.cardColors(
@@ -148,6 +188,20 @@ fun HomeScreen(repo: Repo, modifier: Modifier) {
                 Stat(log.size, stringResource(R.string.stats_checked))
                 Stat(log.count { it.effectiveSpam }, stringResource(R.string.stats_spam))
                 Stat(log.count { it.silenced }, stringResource(R.string.stats_silenced))
+            }
+        }
+
+        SectionCard(stringResource(R.string.flood_title)) {
+            ToggleRow(stringResource(R.string.opt_flood), settings.floodProtection) { on ->
+                repo.updateSettings { it.copy(floodProtection = on) }
+                if (!on) { repo.stopFlood(); SpamNotificationListener.endFloodNow() }
+            }
+            Text(stringResource(R.string.opt_flood_desc), style = MaterialTheme.typography.bodySmall)
+            if (settings.floodProtection) {
+                ToggleRow(stringResource(R.string.opt_flood_mute), settings.muteDuringFlood) { on ->
+                    repo.updateSettings { it.copy(muteDuringFlood = on) }
+                }
+                Text(stringResource(R.string.opt_flood_mute_desc), style = MaterialTheme.typography.bodySmall)
             }
         }
 
@@ -398,7 +452,7 @@ fun TestScreen(repo: Repo, modifier: Modifier) {
         OutlinedTextField(sender, { sender = it }, label = { Text(stringResource(R.string.test_sender)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
         OutlinedTextField(body, { body = it; verdict = null }, label = { Text(stringResource(R.string.test_body)) }, minLines = 4, modifier = Modifier.fillMaxWidth())
         Button(
-            onClick = { verdict = repo.classify(sender, body, isContact = false); taught = false },
+            onClick = { verdict = repo.classify(sender, body, isContact = false, track = false); taught = false },
             enabled = body.isNotBlank(),
         ) { Text(stringResource(R.string.test_check)) }
 

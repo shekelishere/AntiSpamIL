@@ -53,4 +53,42 @@ object Notifier {
         } catch (e: SecurityException) {
         }
     }
+
+    /** One continuously-updated notice while an SMS-bombing attack is being blocked. */
+    @SuppressLint("MissingPermission")
+    fun showFlood(ctx: Context, silenced: Int) {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) return
+        val nm = ctx.getSystemService(NotificationManager::class.java)
+        nm.createNotificationChannel(
+            NotificationChannel(FLOOD_CHANNEL, ctx.getString(R.string.channel_flood), NotificationManager.IMPORTANCE_LOW)
+        )
+        val open = PendingIntent.getActivity(
+            ctx, 1,
+            Intent(ctx, MainActivity::class.java).putExtra(MainActivity.EXTRA_TAB, 0)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val notice = NotificationCompat.Builder(ctx, FLOOD_CHANNEL)
+            .setSmallIcon(R.drawable.ic_stat_shield)
+            .setContentTitle(ctx.getString(R.string.flood_active_title))
+            .setContentText(ctx.resources.getQuantityString(R.plurals.flood_notice_text, silenced, silenced))
+            .setContentIntent(open)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setSilent(true)
+            .build()
+        try {
+            NotificationManagerCompat.from(ctx).notify(FLOOD_ID, notice)
+        } catch (e: SecurityException) {
+        }
+    }
+
+    fun clearFlood(ctx: Context) {
+        NotificationManagerCompat.from(ctx).cancel(FLOOD_ID)
+    }
+
+    private const val FLOOD_CHANNEL = "flood"
+    private const val FLOOD_ID = 1002
 }

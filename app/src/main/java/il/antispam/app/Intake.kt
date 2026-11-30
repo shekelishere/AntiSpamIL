@@ -40,6 +40,7 @@ object Intake {
         if (match != null) return Result(match.verdict, match.entryId)
 
         val verdict = repo.classify(sender, body, Contacts.isContact(ctx, sender))
+        repo.refreshFlood()
         val id = repo.addLog(sender, body, verdict)
         recent.addLast(Recent(key, now, id, verdict))
         return Result(verdict, id)

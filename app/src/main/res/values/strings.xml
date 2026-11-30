@@ -111,4 +111,18 @@
     <string name="reason_blocked_word">Blocked word</string>
     <string name="reason_allowed_sender">Allowed sender</string>
     <string name="reason_contact">From a contact</string>
+    <string name="channel_flood">SMS bombing alerts</string>
+    <string name="flood_active_title">SMS bombing blocked</string>
+    <plurals name="flood_notice_text">
+        <item quantity="one">%d message silenced. Your contacts still get through.</item>
+        <item quantity="other">%d messages silenced. Your contacts still get through.</item>
+    </plurals>
+    <string name="flood_card_desc">Someone is flooding your number. %1$d messages silenced since %2$s. Contacts still get through, and the shield turns off after 5 quiet minutes.</string>
+    <string name="flood_stop">Turn off shield now</string>
+    <string name="flood_title">Bombing shield</string>
+    <string name="opt_flood">Silence SMS bombing</string>
+    <string name="opt_flood_desc">If unknown senders send 6+ messages, or verification codes come in from several services, within 2 minutes, the rest are silenced.</string>
+    <string name="opt_flood_mute">Switch on Do Not Disturb during an attack</string>
+    <string name="opt_flood_mute_desc">Stops every buzz until it\'s over, then switches back. Calls and messages from people your Do Not Disturb settings allow still come through.</string>
+    <string name="reason_flood">Part of an SMS bombing</string>
 </resources>

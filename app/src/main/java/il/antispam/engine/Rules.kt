@@ -28,6 +28,7 @@ enum class Reason {
     BLOCKED_KEYWORD,
     ALLOWED_SENDER,
     CONTACT,
+    FLOOD,               // part of an SMS-bombing burst
 }
 
 data class RuleHit(val reason: Reason, val weight: Double)
@@ -85,6 +86,15 @@ object Rules {
         "קודהאימות", "קודאימות", "קודהזיהוי", "קודחדפעמי", "סיסמהחדפעמית", "verificationcode",
         "yourcode", "otp", "passcode", "codeis", "הקודשלכ", "קודכניסה",
     )
+
+    private val codeWords = kw("קוד", "סיסמה", "אימות", "code", "pin", "otp", "login", "verify", "verification", "passcode")
+    private val codeDigits = Regex("(?<!\\d)\\d{4,8}(?!\\d)")
+
+    /** Looks like a one-time / verification code SMS (what SMS bombers trigger). */
+    fun looksLikeCode(body: String): Boolean {
+        val compact = TextNormalizer.compact(body)
+        return codeDigits.containsMatchIn(body) && (otp.anyIn(compact) || codeWords.anyIn(compact))
+    }
 
     private fun kw(vararg words: String): List<String> = words.map { TextNormalizer.compact(it) }.filter { it.isNotEmpty() }
     private fun List<String>.anyIn(compact: String) = any { compact.contains(it) }

@@ -32,4 +32,5 @@ fun reasonLabel(r: Reason): Int = when (r) {
     Reason.BLOCKED_KEYWORD -> R.string.reason_blocked_word
     Reason.ALLOWED_SENDER -> R.string.reason_allowed_sender
     Reason.CONTACT -> R.string.reason_contact
+    Reason.FLOOD -> R.string.reason_flood
 }

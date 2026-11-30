@@ -9,7 +9,8 @@ import java.io.File
 
 class SpamEngineTest {
     private lateinit var engine: SpamEngine
-    private val config = EngineConfig()
+    // Flood detection is tested separately; here every message is judged on its own.
+    private val config = EngineConfig(floodProtection = false)
 
     @Before
     fun setUp() {
@@ -68,5 +69,62 @@ class SpamEngineTest {
         assertTrue(copy.load(engine.model.serialize()))
         val t = "פרסומת: הלוואה מהירה"
         assertEquals(engine.model.score(t), copy.score(t), 1e-9)
+    }
+
+    // ---------- SMS bombing ----------
+
+    private val codes = listOf(
+        "Wolt" to "Your Wolt verification code is 4821",
+        "Bolt" to "<#> 551209 is your Bolt code",
+        "Gett" to "קוד האימות שלך ל-Gett הוא 7714",
+        "Shufersal" to "קוד הכניסה שלך: 902211",
+        "Leumi" to "קוד חד פעמי: 118274",
+    )
+
+    @Test
+    fun burstOfCodesFromDifferentServicesIsAFlood() {
+        val cfg = EngineConfig()
+        val t0 = 1_000_000L
+        val verdicts = codes.mapIndexed { i, (s, b) -> engine.classify(s, b, false, cfg, now = t0 + i * 10_000L) }
+        assertFalse("first code is normal", verdicts[0].isSpam)
+        assertFalse("second code is normal", verdicts[1].isSpam)
+        assertTrue("third code starts the flood", verdicts[2].isSpam)
+        assertEquals(Source.FLOOD, verdicts[4].source)
+        assertTrue(verdicts.drop(2).all { it.isSpam })
+    }
+
+    @Test
+    fun retryingOneLoginIsNotAFlood() {
+        val cfg = EngineConfig()
+        val t0 = 1_000_000L
+        val v = (0 until 4).map { engine.classify("Leumi", "קוד האימות שלך הוא 66120$it", false, cfg, now = t0 + it * 20_000L) }
+        assertTrue(v.none { it.isSpam })
+    }
+
+    @Test
+    fun contactsGetThroughDuringAFlood() {
+        val cfg = EngineConfig()
+        val t0 = 1_000_000L
+        codes.forEachIndexed { i, (s, b) -> engine.classify(s, b, false, cfg, now = t0 + i * 5_000L) }
+        assertTrue(engine.flood.isActive(t0 + 30_000L))
+        assertFalse(engine.classify("0501234567", "איפה אתה?", true, cfg, now = t0 + 31_000L).isSpam)
+    }
+
+    @Test
+    fun floodEndsAfterQuietPeriod() {
+        val cfg = EngineConfig()
+        val t0 = 1_000_000L
+        codes.forEachIndexed { i, (s, b) -> engine.classify(s, b, false, cfg, now = t0 + i * 5_000L) }
+        assertTrue(engine.flood.isActive(t0 + 60_000L))
+        assertFalse(engine.flood.isActive(t0 + 20 * 60_000L))
+        val later = engine.classify("0521112233", "מגיע עוד 5 דקות", false, cfg, now = t0 + 20 * 60_000L)
+        assertFalse(later.isSpam)
+    }
+
+    @Test
+    fun testScreenChecksDoNotTriggerFlood() {
+        val cfg = EngineConfig()
+        repeat(10) { engine.classify("Bolt", "Your code is 12345$it", false, cfg, now = 1_000_000L + it, track = false) }
+        assertFalse(engine.flood.isActive(1_000_100L))
     }
 }

@@ -2,6 +2,15 @@
 
 An Android app that catches Israeli spam SMS and silences them. It checks each incoming SMS with Israel-specific rules and a small on-device learning model, then removes the spam notification so your phone doesn't buzz. Everything runs offline on the phone.
 
+## SMS bombing shield
+
+If someone floods your number (types it into dozens of sites so you get a storm of verification codes), the app notices the burst and silences the rest until the attack stops:
+
+- Triggers when unknown senders send **6+ messages**, or **verification codes from 3+ messages across different services**, within 2 minutes. A few codes from one service (you retrying a login) doesn't trigger it.
+- Your contacts and "always allowed" senders still get through.
+- Optional: switch the phone to Do Not Disturb during the attack and back afterwards.
+- Ends by itself after 5 quiet minutes, or tap **Turn off shield now**.
+
 ## What it catches
 
 - Ads that start with **פרסומת** or include **להסרה / הסר**

@@ -21,6 +21,8 @@ data class Settings(
     val trustContacts: Boolean = true,
     val blockInternational: Boolean = false,
     val showSilencedNotice: Boolean = true,
+    val floodProtection: Boolean = true,
+    val muteDuringFlood: Boolean = false,
     val blockedSenders: Set<String> = emptySet(),
     val allowedSenders: Set<String> = emptySet(),
     val blockedKeywords: Set<String> = emptySet(),
@@ -32,8 +34,12 @@ data class Settings(
         allowedSenders = allowedSenders,
         blockedKeywords = blockedKeywords,
         blockInternational = blockInternational,
+        floodProtection = floodProtection,
     )
 }
+
+/** An SMS-bombing attack in progress. */
+data class FloodState(val since: Long, val silenced: Int)
 
 data class LogEntry(
     val id: Long,
@@ -69,6 +75,9 @@ class Repo private constructor(private val ctx: Context) {
     /** (spam examples, normal examples) the model has learned from. */
     val modelInfo: StateFlow<Pair<Int, Int>> = _modelInfo
 
+    private val _flood = MutableStateFlow<FloodState?>(null)
+    val flood: StateFlow<FloodState?> = _flood
+
     init {
         val loaded = modelFile.exists() && runCatching { engine.model.load(modelFile.readText()) }.getOrDefault(false)
         if (!loaded) trainFromSeed()
@@ -86,6 +95,8 @@ class Repo private constructor(private val ctx: Context) {
             .putBoolean("trustContacts", next.trustContacts)
             .putBoolean("blockInternational", next.blockInternational)
             .putBoolean("showSilencedNotice", next.showSilencedNotice)
+            .putBoolean("floodProtection", next.floodProtection)
+            .putBoolean("muteDuringFlood", next.muteDuringFlood)
             .putStringSet("blockedSenders", HashSet(next.blockedSenders))
             .putStringSet("allowedSenders", HashSet(next.allowedSenders))
             .putStringSet("blockedKeywords", HashSet(next.blockedKeywords))
@@ -98,6 +109,8 @@ class Repo private constructor(private val ctx: Context) {
         trustContacts = prefs.getBoolean("trustContacts", true),
         blockInternational = prefs.getBoolean("blockInternational", false),
         showSilencedNotice = prefs.getBoolean("showSilencedNotice", true),
+        floodProtection = prefs.getBoolean("floodProtection", true),
+        muteDuringFlood = prefs.getBoolean("muteDuringFlood", false),
         blockedSenders = prefs.getStringSet("blockedSenders", emptySet())?.toSet() ?: emptySet(),
         allowedSenders = prefs.getStringSet("allowedSenders", emptySet())?.toSet() ?: emptySet(),
         blockedKeywords = prefs.getStringSet("blockedKeywords", emptySet())?.toSet() ?: emptySet(),
@@ -115,8 +128,26 @@ class Repo private constructor(private val ctx: Context) {
 
     // ---------- classification + log ----------
 
-    fun classify(sender: String, body: String, isContact: Boolean): Verdict =
-        engine.classify(sender, body, isContact, _settings.value.toEngineConfig())
+    fun classify(sender: String, body: String, isContact: Boolean, track: Boolean = true): Verdict =
+        engine.classify(sender, body, isContact, _settings.value.toEngineConfig(), track = track)
+
+    /** Re-read the bombing detector (it also ends on its own after a quiet period). */
+    fun refreshFlood(): FloodState? {
+        val g = engine.flood
+        val state = if (g.isActive(System.currentTimeMillis())) FloodState(g.floodSince ?: 0L, g.silencedCount) else null
+        _flood.value = state
+        return state
+    }
+
+    fun stopFlood() {
+        engine.flood.reset()
+        refreshFlood()
+    }
+
+    /** Whether we switched on Do Not Disturb ourselves (so we know to switch it back off). */
+    var weMuted: Boolean
+        get() = prefs.getBoolean("weMuted", false)
+        set(v) { prefs.edit().putBoolean("weMuted", v).apply() }
 
     fun addLog(sender: String, body: String, v: Verdict): Long {
         val now = System.currentTimeMillis()
